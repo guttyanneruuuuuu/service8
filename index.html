@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#0a0a1a" />
+<title>Doorbell — Knock on a door, somewhere in the world.</title>
+<meta name="description" content="世界中のどこかのドアを、いま、ノックする。Doorbellは見知らぬ世界の誰かと出会うための地理SNSです。" />
+
+<!-- OGP -->
+<meta property="og:title" content="Doorbell — 世界のどこかのドアをノックする" />
+<meta property="og:description" content="世界地図上に浮かぶ、誰かのドア。ノックすると、見知らぬ誰かの『今』が開く。" />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="./assets/img/ogp.png" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<!-- Favicon (inline SVG) -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚪</text></svg>" />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+JP:wght@300;400;500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+<!-- Leaflet (open source map, no API key) -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+<link rel="stylesheet" href="./assets/css/style.css" />
+<link rel="manifest" href="./manifest.webmanifest" />
+</head>
+<body>
+
+<!-- ============== LANDING / HERO ============== -->
+<section id="hero" class="hero">
+  <div class="hero-bg">
+    <div class="stars"></div>
+    <div class="stars stars-2"></div>
+    <div class="aurora"></div>
+  </div>
+
+  <header class="nav">
+    <div class="nav-logo">
+      <span class="logo-emoji">🚪</span>
+      <span class="logo-text">Doorbell</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#manifesto">Manifesto</a>
+      <a href="#app" class="nav-cta">Open the World</a>
+    </nav>
+  </header>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">— A door, somewhere in the world, is waiting for you. —</p>
+    <h1 class="hero-title">
+      <span class="line">世界のどこかのドアを、</span>
+      <span class="line accent">いま、ノックする。</span>
+    </h1>
+    <p class="hero-sub">
+      Doorbell は、世界地図に浮かぶ「誰かのドア」をノックして、<br>
+      見知らぬ誰かの “今” に出会うための場所です。
+    </p>
+    <div class="hero-cta">
+      <button class="btn-primary" id="enter-btn">
+        <span>世界の地図を開く</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </button>
+      <button class="btn-secondary" id="learn-btn">
+        どうやって遊ぶ?
+      </button>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat"><b id="stat-doors">—</b><span>doors placed</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><b id="stat-knocks">—</b><span>knocks delivered</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><b id="stat-countries">—</b><span>countries</span></div>
+    </div>
+  </div>
+
+  <div class="hero-floating-doors" aria-hidden="true">
+    <div class="floating-door" style="--x:10%;--y:20%;--d:0s;">🚪</div>
+    <div class="floating-door" style="--x:80%;--y:30%;--d:1.5s;">🚪</div>
+    <div class="floating-door" style="--x:20%;--y:75%;--d:3s;">🚪</div>
+    <div class="floating-door" style="--x:75%;--y:80%;--d:4.5s;">🚪</div>
+    <div class="floating-door" style="--x:50%;--y:15%;--d:2s;">🚪</div>
+  </div>
+
+  <div class="scroll-hint">
+    <span></span>
+  </div>
+</section>
+
+<!-- ============== HOW IT WORKS ============== -->
+<section id="how" class="how">
+  <h2 class="section-title">3つのステップで、世界と繋がる。</h2>
+  <div class="how-grid">
+    <div class="how-card">
+      <div class="how-num">01</div>
+      <div class="how-emoji">📍</div>
+      <h3>ドアを置く</h3>
+      <p>地球のどこかに、自分のドアを設置。短いメッセージを残しておこう。家でも、旅先でも、行きたい場所でもいい。</p>
+    </div>
+    <div class="how-card">
+      <div class="how-num">02</div>
+      <div class="how-emoji">🚪</div>
+      <h3>ドアをノックする</h3>
+      <p>世界地図には他の誰かのドアが浮かんでいる。ノックすると、その人の「今この瞬間」が開く。</p>
+    </div>
+    <div class="how-card">
+      <div class="how-num">03</div>
+      <div class="how-emoji">💌</div>
+      <h3>返事をもらう</h3>
+      <p>あなたのドアに誰かがノックすると、通知が届く。短い手紙を交換しながら、見知らぬ誰かと心を通わせる。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============== APP (MAP) ============== -->
+<section id="app" class="app">
+  <div class="app-toolbar">
+    <div class="toolbar-left">
+      <span class="status-dot"></span>
+      <span class="status-text" id="status-text">Connecting to the world…</span>
+    </div>
+    <div class="toolbar-right">
+      <button class="tool-btn" id="locate-btn" title="自分の位置へ">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+      </button>
+      <button class="tool-btn" id="my-doors-btn" title="自分のドア">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v16M3 21h18M9 12h.01"/></svg>
+        <span class="tool-badge" id="my-doors-count">0</span>
+      </button>
+      <button class="tool-btn" id="inbox-btn" title="受信箱">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+        <span class="tool-badge" id="inbox-count">0</span>
+      </button>
+      <button class="tool-btn primary" id="place-door-btn" title="ドアを置く">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+        <span>Place a door</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="map" class="map"></div>
+
+  <!-- Map placement hint -->
+  <div class="placement-hint" id="placement-hint">
+    <div class="placement-hint-inner">
+      <div class="placement-hint-emoji">📍</div>
+      <div class="placement-hint-text">
+        <b>地図をタップ</b>して、ドアを置く場所を選んでください
+      </div>
+      <button class="placement-hint-cancel" id="placement-cancel">キャンセル</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============== MANIFESTO ============== -->
+<section id="manifesto" class="manifesto">
+  <div class="manifesto-inner">
+    <p class="manifesto-eyebrow">— Manifesto —</p>
+    <h2 class="manifesto-title">
+      いつか、本物の<span class="dq">どこでもドア</span>を作る。<br>
+      その前に、心のドアを世界に開けたかった。
+    </h2>
+    <p class="manifesto-body">
+      Doorbell は、ある高校生が「いつか本物のどこでもドアを作りたい」という夢の途中で生まれました。
+      物理的な距離をゼロにする前に、まずは心の距離をゼロにしたい。
+      地球の裏側の知らない誰かと、たった一通の手紙で繋がれる。
+      その小さな魔法が、いつか本当のテレポートに繋がっていくと信じています。
+    </p>
+    <p class="manifesto-sign">— from a student dreaming of a door that opens anywhere.</p>
+  </div>
+</section>
+
+<!-- ============== FOOTER ============== -->
+<footer class="footer">
+  <div class="footer-logo">🚪 Doorbell</div>
+  <p>© 2025 Doorbell. A small step toward an Anywhere Door.</p>
+  <div class="footer-links">
+    <a href="#" id="share-btn">Share</a>
+    <a href="https://github.com/guttyanneruuuuuu/service8" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</footer>
+
+
+<!-- ============== MODALS ============== -->
+
+<!-- Place Door Modal -->
+<div class="modal-backdrop" id="modal-place" hidden>
+  <div class="modal modal-place">
+    <button class="modal-close" data-close>×</button>
+    <div class="modal-header">
+      <span class="modal-emoji">🚪</span>
+      <h3>ここにドアを置く</h3>
+      <p class="modal-sub" id="place-coords">—</p>
+    </div>
+    <div class="modal-body">
+      <label class="field">
+        <span class="field-label">あなたの名前 <i>(ハンドルネームでOK)</i></span>
+        <input type="text" id="door-name" maxlength="20" placeholder="ex. 月の旅人" />
+      </label>
+      <label class="field">
+        <span class="field-label">ドアの色</span>
+        <div class="color-picker" id="color-picker">
+          <button class="color" data-color="#ff6b9d" style="--c:#ff6b9d"></button>
+          <button class="color" data-color="#ffd166" style="--c:#ffd166"></button>
+          <button class="color selected" data-color="#06d6a0" style="--c:#06d6a0"></button>
+          <button class="color" data-color="#4cc9f0" style="--c:#4cc9f0"></button>
+          <button class="color" data-color="#b388ff" style="--c:#b388ff"></button>
+          <button class="color" data-color="#ff8c42" style="--c:#ff8c42"></button>
+          <button class="color" data-color="#f8f9fa" style="--c:#f8f9fa"></button>
+        </div>
+      </label>
+      <label class="field">
+        <span class="field-label">ドアを開けた人へのメッセージ <i id="char-count">0 / 200</i></span>
+        <textarea id="door-message" maxlength="200" rows="4" placeholder="こんにちは。私は今、東京で雨を眺めています…"></textarea>
+      </label>
+      <p class="hint">💡 短く、詩的に。自分の今を一行で切り取るように。</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-ghost" data-close>やめる</button>
+      <button class="btn-primary" id="place-confirm">
+        <span>世界に置く</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Knock (View Door) Modal -->
+<div class="modal-backdrop" id="modal-knock" hidden>
+  <div class="modal modal-knock">
+    <button class="modal-close" data-close>×</button>
+    <div class="door-visual" id="door-visual">
+      <div class="door-3d">
+        <div class="door-frame">
+          <div class="door-panel" id="door-panel">
+            <div class="door-handle"></div>
+            <div class="door-knock-overlay" id="knock-overlay">
+              <div class="knock-circle"></div>
+              <div class="knock-circle"></div>
+              <div class="knock-circle"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="knock-info" id="knock-info">
+      <div class="knock-meta">
+        <span class="knock-flag" id="knock-flag">🌍</span>
+        <span class="knock-place" id="knock-place">—</span>
+        <span class="knock-time" id="knock-time">—</span>
+      </div>
+      <h3 class="knock-name" id="knock-name">—</h3>
+      <p class="knock-message" id="knock-message">—</p>
+      <div class="knock-actions">
+        <button class="btn-primary" id="knock-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+          <span>ドアをノックする</span>
+        </button>
+      </div>
+
+      <!-- Reply form (after knock) -->
+      <div class="reply-section" id="reply-section" hidden>
+        <div class="divider-text"><span>あなたの返事</span></div>
+        <textarea id="reply-text" maxlength="200" rows="3" placeholder="ドアを開けてくれてありがとう。私は今…"></textarea>
+        <button class="btn-primary" id="send-reply">
+          <span>手紙を送る</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+
+      <!-- Letters thread -->
+      <div class="thread" id="thread"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Inbox Modal -->
+<div class="modal-backdrop" id="modal-inbox" hidden>
+  <div class="modal modal-inbox">
+    <button class="modal-close" data-close>×</button>
+    <div class="modal-header">
+      <span class="modal-emoji">💌</span>
+      <h3>受信箱</h3>
+      <p class="modal-sub">あなたのドアにノックした人たち</p>
+    </div>
+    <div class="modal-body">
+      <div class="inbox-list" id="inbox-list">
+        <div class="empty-state">まだ誰もノックしていません。<br>あなたのドアを置いて、待ってみよう。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- My Doors Modal -->
+<div class="modal-backdrop" id="modal-mydoors" hidden>
+  <div class="modal modal-inbox">
+    <button class="modal-close" data-close>×</button>
+    <div class="modal-header">
+      <span class="modal-emoji">🚪</span>
+      <h3>あなたのドア</h3>
+      <p class="modal-sub">世界中に置いたドアたち</p>
+    </div>
+    <div class="modal-body">
+      <div class="inbox-list" id="mydoors-list">
+        <div class="empty-state">まだドアを置いていません。<br>地図のどこかに、あなたのドアを置いてみよう。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Welcome / Onboarding Toast -->
+<div class="toast-stack" id="toast-stack"></div>
+
+<!-- Audio (subtle door knock) -->
+<audio id="audio-knock" preload="auto" src="data:audio/wav;base64,UklGRl4AAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YToAAAA="></audio>
+
+<script src="./assets/js/data.js"></script>
+<script src="./assets/js/app.js"></script>
+</body>
+</html>
